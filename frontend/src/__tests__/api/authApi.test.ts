@@ -46,7 +46,7 @@ describe('authApi', () => {
   })
 
   it('rejects network errors cleanly', async () => {
-    server.use(http.post('http://localhost:8080/v1/auth/login', () => HttpResponse.error()))
+    server.use(http.post('http://localhost/api/v1/auth/login', () => HttpResponse.error()))
 
     await expect(authApi.login({ email: 'admin@inventra.test', password: 'password123' })).rejects.toBeTruthy()
   })

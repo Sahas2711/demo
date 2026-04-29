@@ -1,149 +1,40 @@
-## ✅ `INVENTRA_DOCKER.md` 
+# Inventra Docker Deployment
 
-# 📦 Inventra Deployment Guide
+Inventra now ships as a single Docker image:
 
-## 🚀 Project Overview
-**Inventra** is a full-stack inventory management system built using:
-- **Frontend**: React
-- **Backend**: Spring Boot
-- **Database**: MySQL / PostgreSQL
-- **Containerization**: Docker
+- Nginx serves the built React frontend on port `80`
+- Nginx proxies `/api/*` to the Spring Boot backend on port `8080`
+- PostgreSQL stays external, so your Neon database continues to work
 
-This document outlines how to deploy the Inventra application using Docker images hosted on DockerHub.
-
----
-
-## 🐳 Docker Images
-
-The application consists of two main services:
-
-### 1. Backend Service (Spring Boot)
-Docker Image:
-```
-
-[https://hub.docker.com/r/inventra/backend-service](https://hub.docker.com/r/inventra/backend-service)
-
-```
-
-
----
-
-### 2. Frontend Service (React App)
-Docker Image:
-```
-
-[https://hub.docker.com/r/inventra/frontend-app](https://hub.docker.com/r/inventra/frontend-app)
-
-```
-
-> ⚠️ N.
-
----
-
-## 📂 Project Structure
-
-```
-
-inventra/
-│── backend/
-│── frontend/
-│── docker-compose.yml
-│── INVENTRA_DEPLOYMENT.md
-
-````
-
----
-
-## ⚙️ Prerequisites
-
-Ensure the following are installed:
-- Docker
-- Docker Compose
-- Git
-
----
-
-## 🔧 Deployment Steps
-
-### Step 1: Clone the Repository
-```bash
-git clone https://github.com/vaibhav-kawa/inventra.git
-cd inventra
-````
-
----
-
-### Step 2: Create Docker Compose File
-
-```yaml
-version: '3.8'
-
-services:
-  backend:
-    image: inventra/backend-service:latest
-    ports:
-      - "8080:8080"
-    environment:
-      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/inventra
-      - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=root
-
-  frontend:
-    image: inventra/frontend-app:latest
-    ports:
-      - "3000:80"
-
-  db:
-    image: mysql:8
-    environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: inventra
-    ports:
-      - "3306:3306"
-```
-
----
-
-### Step 3: Run the Application
+## Build
 
 ```bash
-docker-compose up -d
+docker build -f docker/Dockerfile -t <dockerhub-username>/inventra:latest .
 ```
 
----
+## Run
 
-## 🌐 Access the Application
+```bash
+docker run -d ^
+  -p 80:80 ^
+  -e DB_URL="jdbc:postgresql://<neon-host>/<db>?sslmode=require&channel_binding=require" ^
+  -e DB_USERNAME="<db-user>" ^
+  -e DB_PASSWORD="<db-password>" ^
+  -e JWT_SECRET="<strong-random-secret>" ^
+  -e CORS_ALLOWED_ORIGINS="http://localhost" ^
+  --name inventra ^
+  <dockerhub-username>/inventra:latest
+```
 
-* Frontend: [http://localhost:3000](http://localhost:3000)
-* Backend API: [http://localhost:8080](http://localhost:8080)
+## Docker Compose
 
+```bash
+docker compose -f docker/docker-compose.yml up --build -d
+```
 
-## 🛠️ Troubleshooting``
+## Push To Docker Hub
 
-**Fix:**
-
-* Verify DockerHub repository exists
-* Check image name and tag
-* Ensure images are public or you are logged in
-
----
-
-## 📌 Future Improvements
-
-* Add CI/CD pipeline using AWS CodePipeline
-* Integrate AWS ECS for container orchestration
-* Replace local DB with AWS RDS
-* Use AWS Amplify for frontend hosting
-
----
-
-## 👨‍💻 Authors
-* Team Inventra
-
----
-
-## 📄 License
-
-This project is for academic and learning purposes.
-
+```bash
+docker login
+docker push <dockerhub-username>/inventra:latest
 ```

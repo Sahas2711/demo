@@ -1,0 +1,11 @@
+.git
+.github
+.vscode
+frontend/node_modules
+frontend/dist
+backend/target
+docker/*.md
+docs
+diagrams
+database
+*.log

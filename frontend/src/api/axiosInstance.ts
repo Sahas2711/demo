@@ -1,8 +1,10 @@
 import axios from "axios";
 import type { ToastType } from "../context/ToastContext";
 
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/$/, "");
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
+  baseURL: apiBaseUrl,
   headers: { "Content-Type": "application/json" },
   withCredentials: true,
 });

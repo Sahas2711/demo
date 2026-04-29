@@ -8,7 +8,7 @@ import type {
   TokenResponse,
 } from '@/api/types'
 
-const API_URL = 'http://localhost:8080'
+const API_URL = 'http://localhost/api'
 
 export const authSuccess: TokenResponse = {
   accessToken: 'access-token',

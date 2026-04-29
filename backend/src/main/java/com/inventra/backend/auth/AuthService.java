@@ -37,9 +37,11 @@ import com.inventra.backend.model.RefreshToken;
 import java.time.Duration;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class AuthService {
 
     private final UserRepository userRepository;
@@ -100,13 +102,23 @@ public class AuthService {
     public TokenResponse login(LoginRequest request) {
 
         String email = sanitize(request.getEmail());
+        log.info("[LOGIN] Attempt for email: {}", email);
 
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new BadCredentialsException("Invalid credentials"));
+                .orElseThrow(() -> {
+                    log.warn("[LOGIN] User not found: {}", email);
+                    return new BadCredentialsException("Invalid credentials");
+                });
 
-        if (!user.isActive()) throw new DisabledException("Account inactive");
+        log.info("[LOGIN] User found: id={}, active={}, locked={}, role={}", user.getId(), user.isActive(), user.isAccountLocked(), user.getRole());
+
+        if (!user.isActive()) {
+            log.warn("[LOGIN] Account inactive: {}", email);
+            throw new DisabledException("Account inactive");
+        }
 
         if (isCurrentlyLocked(user)) {
+            log.warn("[LOGIN] Account locked: {}", email);
             try {
                 auditLogService.log(AuditActionType.LOGIN, "User",
                         user.getId().toString(), user, null, "\"account-locked\"");
@@ -118,14 +130,14 @@ public class AuthService {
             authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(email, request.getPassword())
             );
+            log.info("[LOGIN] Password verified for: {}", email);
         } catch (BadCredentialsException ex) {
+            log.warn("[LOGIN] Bad credentials for: {}", email);
             registerFailedAttempt(user);
-
             try {
                 auditLogService.log(AuditActionType.LOGIN, "User",
                         user.getId().toString(), user, null, "\"login-failed\"");
             } catch (Exception ignored) {}
-
             throw ex;
         }
 
@@ -136,10 +148,13 @@ public class AuthService {
                     user.getId().toString(), user, null, "\"login-success\"");
         } catch (Exception ignored) {}
 
-        return issueTokenPair(user,
+        TokenResponse response = issueTokenPair(user,
                 safe(request.getDeviceId()),
                 safe(request.getIp()),
                 safe(request.getUserAgent()));
+
+        log.info("[LOGIN] Success for: {}, token issued", email);
+        return response;
     }
 
     // ================= REFRESH TOKEN =================
