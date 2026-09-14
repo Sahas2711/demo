@@ -24,3 +24,17 @@ Run these steps on the built image before the release goes live:
 3. Create an invoice and open its PDF.
 4. Log out, then log in as a staff user.
 5. Open a page that the staff role may not use and check that access is refused.
+
+## 4. After the release
+
+- Tag the commit and push the tag.
+- Watch the backend log for errors for the first ten minutes.
+- Check `/actuator/health` on the live service.
+
+## 5. Rollback
+
+If the smoke test fails after deploy:
+
+1. Redeploy the previous image tag.
+2. Keep the database as it is. The migrations are additive.
+3. Write down the cause in `CHANGELOG.md` under the next version.
