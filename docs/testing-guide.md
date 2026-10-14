@@ -30,3 +30,13 @@ npm run build
 
 Open the preview build with `npm run preview` and click through the login,
 billing and inventory pages.
+
+## Manual cases for authentication
+
+| Case | Steps | Expected result |
+| --- | --- | --- |
+| Valid login | Use a known admin account | Tokens are set and the dashboard opens |
+| Wrong password | Use a wrong password five times | The account is locked for the set time |
+| Expired access token | Wait for the access token to expire | The client refreshes it without a new login |
+| Forgot password | Submit a known e-mail | The API answers `email_sent_successfully` |
+| Unknown e-mail | Submit an unknown e-mail | The API answers `user_does_not_exist` |
