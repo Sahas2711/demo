@@ -34,3 +34,10 @@ The backend listens on port 8080 and the frontend on port 5173.
 - `npx tsc -b --noEmit` in `frontend/` must pass.
 - `npm run build` in `frontend/` must finish without errors.
 - No `.env` file, database password or JWT secret may appear in the diff.
+
+## Code review
+
+- A reviewer reads the whole diff before approving.
+- Ask for a smaller change when a pull request touches more than one feature.
+- A reviewer checks error paths, not only the happy path.
+- Do not approve your own pull request.
