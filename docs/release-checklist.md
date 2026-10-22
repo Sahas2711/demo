@@ -38,3 +38,12 @@ If the smoke test fails after deploy:
 1. Redeploy the previous image tag.
 2. Keep the database as it is. The migrations are additive.
 3. Write down the cause in `CHANGELOG.md` under the next version.
+
+## 6. Version and tag
+
+```bash
+git tag -a v<version> -m "Inventra <version>"
+git push origin2 v<version>
+```
+
+Use the same number in `CHANGELOG.md`, `pom.xml` and `package.json`.
