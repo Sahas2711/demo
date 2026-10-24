@@ -25,3 +25,8 @@ The format follows Keep a Changelog, and the project uses semantic versioning.
 - Local `.env` files are no longer tracked. Use `.env.example` as the template.
 - Credentials were removed from `.env.render` and `docker-compose.share.yml`.
 - The README setup steps now point at the real Compose file path.
+
+### Docs
+
+- Add a testing guide with backend, frontend and manual authentication cases.
+- Add a release checklist with smoke tests, tagging and rollback steps.
