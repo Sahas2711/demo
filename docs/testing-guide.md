@@ -40,3 +40,9 @@ billing and inventory pages.
 | Expired access token | Wait for the access token to expire | The client refreshes it without a new login |
 | Forgot password | Submit a known e-mail | The API answers `email_sent_successfully` |
 | Unknown e-mail | Submit an unknown e-mail | The API answers `user_does_not_exist` |
+
+## When a check fails
+
+Fix the cause. Do not delete a test, loosen an assertion or hide an error to
+make a check pass. Run only the failed check again after the fix, then run the
+full set once before you push.
