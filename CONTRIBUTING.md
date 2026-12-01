@@ -18,3 +18,12 @@ Branch from `main` and keep `main` deployable.
 - Keep the subject under 72 characters and do not end it with a full stop.
 - Use the body to say why the change is needed.
 - Make one commit for one change. Do not mix a refactor with a fix.
+
+## Local setup
+
+1. Copy the environment template: `cp .env.example .env`.
+2. Fill in your own database values in `.env`. Git ignores this file.
+3. Start the backend: `cd backend && mvn spring-boot:run`.
+4. Start the frontend: `cd frontend && npm install && npm run dev`.
+
+The backend listens on port 8080 and the frontend on port 5173.
