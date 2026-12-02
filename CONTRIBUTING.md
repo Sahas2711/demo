@@ -27,3 +27,10 @@ Branch from `main` and keep `main` deployable.
 4. Start the frontend: `cd frontend && npm install && npm run dev`.
 
 The backend listens on port 8080 and the frontend on port 5173.
+
+## Checks before a pull request
+
+- `mvn test` in `backend/` must pass.
+- `npx tsc -b --noEmit` in `frontend/` must pass.
+- `npm run build` in `frontend/` must finish without errors.
+- No `.env` file, database password or JWT secret may appear in the diff.
