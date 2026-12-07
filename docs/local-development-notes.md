@@ -20,3 +20,19 @@ The backend reads its settings from the process environment. Put your values in
 | `DB_PASSWORD` | Database password |
 | `JWT_SECRET` | Secret used to sign access tokens |
 | `CORS_ALLOWED_ORIGINS` | Origins the browser may call from |
+
+## Backend
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+The API starts on `http://localhost:8080/api`. Health is on
+`/actuator/health`, and the OpenAPI page is on `/swagger-ui.html`.
+
+Compile without running the tests:
+
+```bash
+mvn -DskipTests compile
+```
