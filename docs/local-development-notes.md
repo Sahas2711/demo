@@ -36,3 +36,17 @@ Compile without running the tests:
 ```bash
 mvn -DskipTests compile
 ```
+
+## Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The dev server runs on `http://localhost:5173` and calls the API through
+`VITE_API_BASE_URL`. The default is `/api`, which the dev proxy forwards to the
+backend on port 8080.
+
+Type check with `npx tsc -b --noEmit` and build with `npm run build`.
