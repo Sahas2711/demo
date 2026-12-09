@@ -50,3 +50,15 @@ The dev server runs on `http://localhost:5173` and calls the API through
 backend on port 8080.
 
 Type check with `npx tsc -b --noEmit` and build with `npm run build`.
+
+## Common problems
+
+**The backend stops at startup with a database error.** Check `DB_URL`,
+`DB_USERNAME` and `DB_PASSWORD`. A Neon URL needs `sslmode=require`.
+
+**The browser blocks a request or the cookies are dropped.** Add the frontend
+origin to `CORS_ALLOWED_ORIGINS`. Set `AUTH_COOKIE_SECURE=true` only when the
+site is served over HTTPS.
+
+**Port 8080 or 5173 is already in use.** Stop the other process or change
+`SERVER_PORT` in `.env`.
