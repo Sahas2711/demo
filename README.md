@@ -306,3 +306,13 @@ Inventra is a production-grade retail inventory system designed to eliminate man
 ---
 
 #
+
+---
+
+## 🛠 Troubleshooting
+
+- Backend will not start: check `DB_URL`, `DB_USERNAME` and `DB_PASSWORD` in `.env`.
+- Browser blocks an API call: add your frontend origin to `CORS_ALLOWED_ORIGINS`.
+- More notes: `docs/local-development-notes.md`.
+
+See `DEPLOYMENT.md` for the container build and the Render settings.
