@@ -92,10 +92,27 @@ Response:
 
 ---
 
+POST /auth/password/forgot
+
+Request:
+{
+  "email": "john@example.com"
+}
+
+Response:
+{
+  "message": "email_sent_successfully"
+}
+
+The request body needs a valid e-mail address. The response message is
+`email_sent_successfully` when the account exists and `user_does_not_exist`
+when it does not.
+
+---
+
 Other Auth APIs:
 - POST /auth/refresh
 - POST /auth/logout
-- POST /auth/password/forgot
 - GET /auth/password/validate?token=abc123
 - POST /auth/password/reset
 
