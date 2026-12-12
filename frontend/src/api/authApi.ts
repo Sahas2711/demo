@@ -1,5 +1,5 @@
 import api from "./axiosInstance";
-import type { LoginRequest, RegisterRequest, TokenResponse, MessageResponse } from "./types";
+import type { LoginRequest, RegisterRequest, TokenResponse, MessageResponse, ForgotPasswordRequest } from "./types";
 
 const BASE = "/v1/auth";
 
@@ -15,4 +15,7 @@ export const authApi = {
 
   logout: () =>
     api.post<MessageResponse>(`${BASE}/logout`),
+
+  forgotPassword: (data: ForgotPasswordRequest) =>
+    api.post<MessageResponse>(`${BASE}/password/forgot`, data),
 };

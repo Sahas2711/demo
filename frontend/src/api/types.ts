@@ -39,6 +39,10 @@ export interface MessageResponse {
   message: string;
 }
 
+export interface ForgotPasswordRequest {
+  email: string;
+}
+
 // ─── Pagination ───────────────────────────────────────────────────────────────
 
 export interface Page<T> {
