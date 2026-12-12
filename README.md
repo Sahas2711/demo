@@ -316,3 +316,12 @@ Inventra is a production-grade retail inventory system designed to eliminate man
 - More notes: `docs/local-development-notes.md`.
 
 See `DEPLOYMENT.md` for the container build and the Render settings.
+
+---
+
+## 📚 More Documentation
+
+- `docs/testing-guide.md` - how to test the backend and the frontend.
+- `docs/release-checklist.md` - steps before and after a release.
+- `docs/local-development-notes.md` - day to day local setup.
+- `API_Contract.md` - endpoint contracts.
