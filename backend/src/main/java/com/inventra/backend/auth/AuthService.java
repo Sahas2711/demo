@@ -16,6 +16,7 @@ import com.inventra.backend.util.InputSanitizer;
 
 import org.springframework.security.access.AccessDeniedException;
 import java.time.Instant;
+import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -221,6 +222,37 @@ public class AuthService {
                 );
             } catch (Exception ignored) {}
         });
+    }
+
+    // ================= FORGOT PASSWORD =================
+    @Transactional
+    public String forgotPassword(String email) {
+        String sanitizedEmail = sanitize(email);
+
+        Optional<User> userOpt = userRepository.findByEmail(sanitizedEmail);
+
+        if (userOpt.isEmpty()) {
+            log.warn("[FORGOT_PASSWORD] Attempt for non-existent email: {}", sanitizedEmail);
+            return "user_does_not_exist";
+        }
+
+        User user = userOpt.get();
+        log.info("[FORGOT_PASSWORD] Password reset requested for user: {}", user.getId());
+
+        try {
+            auditLogService.log(
+                    AuditActionType.UPDATE,
+                    "User",
+                    user.getId().toString(),
+                    user,
+                    null,
+                    "\"password-reset-requested\""
+            );
+        } catch (Exception ignored) {}
+
+        // In a production system, send a real email here with a reset link/token.
+        // For now, we just log and return success to simulate the flow.
+        return "email_sent_successfully";
     }
 
     // ================= CORE TOKEN LOGIC =================

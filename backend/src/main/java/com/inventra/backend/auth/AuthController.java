@@ -1,6 +1,7 @@
 package com.inventra.backend.auth;
 
 
+import com.inventra.backend.dto.auth.ForgotPasswordRequest;
 import com.inventra.backend.dto.auth.LoginRequest;
 import com.inventra.backend.dto.auth.RegisterRequest;
 import com.inventra.backend.dto.auth.MessageResponse;
@@ -72,6 +73,13 @@ public class AuthController {
         );
 
         return withAuthCookies(response);
+    }
+
+    // ================= FORGOT PASSWORD =================
+    @PostMapping("/password/forgot")
+    public ResponseEntity<MessageResponse> forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
+        String message = authService.forgotPassword(request.getEmail());
+        return ResponseEntity.ok(MessageResponse.builder().message(message).build());
     }
 
     // ================= LOGOUT =================
