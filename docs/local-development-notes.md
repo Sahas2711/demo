@@ -62,3 +62,10 @@ site is served over HTTPS.
 
 **Port 8080 or 5173 is already in use.** Stop the other process or change
 `SERVER_PORT` in `.env`.
+
+## Before you push
+
+1. Run the backend tests: `mvn test`.
+2. Run the frontend type check: `npx tsc -b --noEmit`.
+3. Read the diff of every file that holds a URL, a key or a password.
+4. Confirm that `git status` shows no `.env` file.
