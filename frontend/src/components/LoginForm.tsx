@@ -194,10 +194,10 @@ export default function LoginForm() {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
               <label style={{ fontSize: 13, fontWeight: 600, color: '#1F2933' }}>Password</label>
-              <a href="#forgot" style={{ fontSize: 13, color: '#724B68', textDecoration: 'none', fontWeight: 500 }}
+              <Link to="/forgot-password" style={{ fontSize: 13, color: '#724B68', textDecoration: 'none', fontWeight: 500 }}
                 onMouseEnter={e => e.currentTarget.style.color = '#5A3A52'}
                 onMouseLeave={e => e.currentTarget.style.color = '#724B68'}
-              >Forgot Password?</a>
+              >Forgot Password?</Link>
             </div>
             <div style={{ position: 'relative' }}>
               <Lock size={16} color={passFocus ? '#724B68' : '#9ca3af'} style={{
