@@ -28,6 +28,7 @@ import ViewerProfilePage from './pages/ViewerProfilePage'
 import StaffProfilePage from './pages/staff/StaffProfilePage'
 import AdminProfilePage from './pages/AdminProfilePage'
 import AdminSettingsPage from './pages/AdminSettingsPage'
+import SwaggerPage from './pages/SwaggerPage'
 import type { ToastType } from './context/ToastContext'
 
 function ToastBridge() {
@@ -48,6 +49,7 @@ function App() {
           <Route path="/login" element={<GuestRoute><LoginPage /></GuestRoute>} />
           <Route path="/register" element={<GuestRoute><RegisterPage /></GuestRoute>} />
           <Route path="/forgot-password" element={<GuestRoute><ForgotPasswordPage /></GuestRoute>} />
+          <Route path="/swagger" element={<SwaggerPage />} />
 
           {/* Admin */}
           <Route path="/dashboard" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminDashboard /></ProtectedRoute>} />

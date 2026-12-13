@@ -40,6 +40,26 @@ RUN printf 'server {\n\
         proxy_set_header Host $host;\n\
         proxy_set_header X-Real-IP $remote_addr;\n\
     }\n\
+    location /v1/api-docs {\n\
+        proxy_pass http://127.0.0.1:8080;\n\
+        proxy_set_header Host $host;\n\
+        proxy_set_header X-Real-IP $remote_addr;\n\
+    }\n\
+    location /swagger-ui {\n\
+        proxy_pass http://127.0.0.1:8080;\n\
+        proxy_set_header Host $host;\n\
+        proxy_set_header X-Real-IP $remote_addr;\n\
+    }\n\
+    location = /swagger-ui.html {\n\
+        proxy_pass http://127.0.0.1:8080;\n\
+        proxy_set_header Host $host;\n\
+        proxy_set_header X-Real-IP $remote_addr;\n\
+    }\n\
+    location /webjars {\n\
+        proxy_pass http://127.0.0.1:8080;\n\
+        proxy_set_header Host $host;\n\
+        proxy_set_header X-Real-IP $remote_addr;\n\
+    }\n\
     location / { try_files $uri $uri/ /index.html; }\n\
 }\n' > /etc/nginx/http.d/default.conf
 
