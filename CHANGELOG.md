@@ -19,3 +19,9 @@ The format follows Keep a Changelog, and the project uses semantic versioning.
 - `POST /v1/auth/password/forgot` accepts an e-mail address and records the
   request in the audit log. The response message is `email_sent_successfully`
   or `user_does_not_exist`.
+
+### Changed
+
+- Local `.env` files are no longer tracked. Use `.env.example` as the template.
+- Credentials were removed from `.env.render` and `docker-compose.share.yml`.
+- The README setup steps now point at the real Compose file path.
