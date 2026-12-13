@@ -9,8 +9,8 @@ RUN mvn clean package -Dmaven.test.skip=true
 # ─── STAGE 2: Build Frontend ──────────────────────────────────────────────────
 FROM node:20-alpine AS frontend-build
 WORKDIR /app
-ARG VITE_API_BASE_URL=/api
-ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+ARG API_BASE_URL=/api
+ENV API_BASE_URL=$API_BASE_URL
 COPY frontend/package*.json ./
 RUN npm install
 COPY frontend .

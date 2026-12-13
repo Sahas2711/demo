@@ -5,8 +5,8 @@ COPY frontend/package*.json ./
 RUN npm ci
 
 COPY frontend/ ./
-ARG VITE_API_BASE_URL=/api
-ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
+ARG API_BASE_URL=/api
+ENV API_BASE_URL=${API_BASE_URL}
 RUN npm run build
 
 FROM maven:3.9.9-eclipse-temurin-17 AS backend-build
