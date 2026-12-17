@@ -19,6 +19,13 @@ Branch from `main` and keep `main` deployable.
 - Use the body to say why the change is needed.
 - Make one commit for one change. Do not mix a refactor with a fix.
 
+## Documentation
+
+- Keep `README.md` for setup and commands only; move long guides into `docs/`.
+- Document every new or changed endpoint in `API_Contract.md`.
+- When a release step changes, update `docs/release-checklist.md` in the same pull request.
+- Link a new doc from the README "More Documentation" list so it stays discoverable.
+
 ## Local setup
 
 1. Copy the environment template: `cp .env.example .env`.
